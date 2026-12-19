@@ -1,0 +1,17 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgb(27 24 48 / 20%);
+  color: var(--os-ink);
+}
+.primary {
+  background: var(--os-ink);
+  border-color: var(--os-ink);
+  color: #fff;
+}

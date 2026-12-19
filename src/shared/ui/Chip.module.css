@@ -1,0 +1,16 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-block;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgb(27 24 48 / 6%);
+  border: 1px solid rgb(27 24 48 / 14%);
+}

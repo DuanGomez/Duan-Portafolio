@@ -8,5 +8,6 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# Sin "immutable" a propósito: durante un deploy Cloudflare puede responder un archivo
+# antes de tenerlo, y esa respuesta quedaría guardada un año en el navegador.
+# Pages ya usa ETag, así que las visitas repetidas solo hacen una validación (304).

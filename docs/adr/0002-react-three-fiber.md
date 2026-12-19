@@ -13,6 +13,6 @@ Usar `@react-three/fiber` y `@react-three/drei`: cada objeto del cuarto es un co
 
 ## Consecuencias
 
-- three.js va en su propio chunk (~176 kB gzip) que el navegador cachea un año (`_headers`). Por eso `chunkSizeWarningLimit` es 800 kB.
+- three.js va en su propio chunk (~176 kB gzip) que el navegador revalida con ETag (sin `immutable`, ver `_headers`). Por eso `chunkSizeWarningLimit` es 800 kB.
 - El primer texto aparece antes de que cargue el 3D.
 - Sin drei: el control de calidad y de cuadros es propio (`scene/Performance.tsx`) y pesa menos.

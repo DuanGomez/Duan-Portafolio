@@ -1,0 +1,275 @@
+.os {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--os-ink);
+  background: radial-gradient(120% 90% at 85% 10%, #ffb45e 0%, #f0607a 34%, #5b3fa8 70%, #241a4a 100%);
+  overflow: hidden;
+  /* respeta notch y barra de gestos en iPhone */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.on {
+  pointer-events: auto;
+}
+
+.menubar {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  left: 0;
+  right: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  background: rgb(255 255 255 / 85%);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 3;
+}
+.menubar b {
+  font-family: var(--font-display);
+}
+.menubar button {
+  border: 0;
+  background: none;
+  min-height: 40px;
+  padding: 0 8px;
+  color: var(--os-ink);
+  font-weight: 600;
+}
+.clock {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.icons {
+  position: absolute;
+  top: 58px;
+  left: 16px;
+  bottom: 100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 92px);
+  grid-auto-columns: 92px;
+  gap: 4px 8px;
+  z-index: 1;
+}
+.icon {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
+  -webkit-tap-highlight-color: transparent;
+}
+.icon:hover,
+.icon:focus-visible {
+  background: rgb(255 255 255 / 15%);
+}
+.icon:focus-visible {
+  outline: 2px solid #fff;
+}
+.glyph {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--c);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 21px;
+  color: var(--os-ink);
+  text-shadow: none;
+  box-shadow:
+    0 6px 16px -6px rgb(0 0 0 / 50%),
+    inset 0 -3px 0 rgb(0 0 0 / 12%);
+}
+.logo {
+  overflow: hidden;
+  background: transparent;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dock .logo {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}
+.file {
+  background: #fff;
+  border-radius: 6px 16px 6px 6px;
+}
+.darkGlyph {
+  color: #7ef0a0;
+}
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 35%);
+  border: 1px solid rgb(255 255 255 / 50%);
+  backdrop-filter: blur(10px);
+  z-index: 3;
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+.dock button {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 14px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--c);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--os-ink);
+  transition: transform 0.15s;
+}
+.dock .darkGlyph {
+  color: #7ef0a0;
+}
+.dock button:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+
+.win {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100% - 150px);
+  display: flex;
+  flex-direction: column;
+  background: var(--os-paper);
+  border-radius: 14px;
+  box-shadow:
+    0 30px 60px -20px rgb(0 0 0 / 65%),
+    0 0 0 1px rgb(0 0 0 / 12%);
+  animation: pop 0.22s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 14px;
+  height: 44px;
+  flex: none;
+  background: var(--c);
+  border-radius: 14px 14px 0 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.bar h2 {
+  margin: 0 auto 0 0;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background: rgb(0 0 0 / 10%);
+  font-size: 20px;
+  color: inherit;
+}
+.body {
+  padding: 20px 22px 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.dark {
+  background: #17142b;
+}
+.dark .bar {
+  color: #d9f7d0;
+}
+
+/* ---------- Celular: íconos en cuadrícula y ventanas como hojas a pantalla completa ---------- */
+@media (max-width: 700px) {
+  .icons {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 92px;
+    grid-auto-columns: auto;
+    right: 12px;
+    left: 12px;
+    top: 54px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .win {
+    top: calc(40px + env(safe-area-inset-top)) !important;
+    left: 0 !important;
+    width: 100%;
+    max-height: none;
+    bottom: 0;
+    border-radius: 18px 18px 0 0;
+    animation: sheet 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bar {
+    cursor: default;
+    border-radius: 18px 18px 0 0;
+    height: 52px;
+  }
+  .body {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+  }
+  .dock button {
+    width: 46px;
+    height: 46px;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}

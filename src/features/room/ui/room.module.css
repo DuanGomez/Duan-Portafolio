@@ -1,0 +1,132 @@
+.track {
+  height: 520svh;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(15deg, rgb(20 17 39 / 85%) 0%, rgb(20 17 39 / 40%) 30%, transparent 55%);
+}
+.bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 3px;
+  background: var(--warm);
+  z-index: 6;
+  transform-origin: left;
+  width: 100%;
+}
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: calc(14px + env(safe-area-inset-top)) max(5vw, 16px) 14px;
+  transition: opacity 0.3s;
+}
+.top b {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.top button {
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 99px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.top button:hover {
+  background: var(--warm);
+  color: var(--os-ink);
+  border-color: transparent;
+}
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.cap {
+  position: fixed;
+  left: max(5vw, 16px);
+  right: 16px;
+  bottom: calc(clamp(32px, 9vh, 110px) + env(safe-area-inset-bottom));
+  z-index: 4;
+  max-width: 560px;
+  pointer-events: none;
+  animation: rise 0.45s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.kicker {
+  margin: 0 0 10px;
+  color: var(--warm);
+  font-weight: 600;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.6vw, 68px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 55%);
+}
+.text {
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: #e9e1f5;
+  text-shadow: 0 1px 16px rgb(0 0 0 / 65%);
+}
+.cue {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #d9d0ea;
+  animation: cue 1.6s ease-in-out infinite;
+}
+@keyframes cue {
+  50% {
+    transform: translateY(6px);
+  }
+}
+.tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgb(27 24 48 / 93%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  font-size: 13px;
+  font-weight: 600;
+}
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  color: var(--mute);
+  font-family: var(--font-display);
+}
+.fallback {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(90% 70% at 30% 60%, #3a2a55, #141127);
+}

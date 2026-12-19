@@ -1,0 +1,73 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: radial-gradient(70% 55% at 50% 42%, #2a2150 0%, #141127 70%);
+  transition: opacity 0.45s ease;
+}
+.out {
+  opacity: 0;
+  pointer-events: none;
+}
+.lamp {
+  position: relative;
+  width: 120px;
+  height: 96px;
+}
+.shade {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  width: 60px;
+  height: 46px;
+  background: #e8467a;
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+  border-radius: 6px;
+}
+.glow {
+  position: absolute;
+  left: 0;
+  top: 44px;
+  width: 120px;
+  height: 52px;
+  background: radial-gradient(60% 100% at 50% 0%, rgb(255 180 94 / 90%), transparent 75%);
+  transition: opacity 0.2s;
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 700;
+}
+.track {
+  width: min(280px, 70vw);
+  height: 6px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: var(--warm);
+  transform-origin: left;
+}
+.label {
+  margin: 0;
+  width: min(280px, 70vw);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 600;
+}

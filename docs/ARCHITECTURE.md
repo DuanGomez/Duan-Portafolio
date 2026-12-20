@@ -39,6 +39,8 @@ shared, content → nada de features
 - **Pantalla de carga real** (`Loader`): etapas _descarga → armado → primeros cuadros_; bloquea el scroll hasta que el cuarto está listo y se rinde a los 15 s para no dejar a nadie esperando.
 - **Render a demanda** (`frameloop="demand"`): solo se dibuja cuando la cámara se mueve, el mouse se mueve o hay una animación; las animaciones de ambiente corren a 20–30 fps, no a 60.
 - **Pausa total** con el escritorio a pantalla completa (`frameloop="never"`).
+- **Nitidez**: texturas dibujadas al doble de resolución, lente con supermuestreo (1,25×) y hasta 2× de densidad de píxeles en celular.
+- **Medición honesta** (`model/motion.ts`): el monitor de rendimiento solo mide cuadros seguidos de movimiento; los cuadros de ambiente a 30 fps no cuentan como lentitud.
 - **Calidad por equipo** (`model/quality.ts`): núcleos, memoria y ahorro de datos eligen _low / medium / high_ (resolución, sombras, antialias); si faltan cuadros baja sola.
 
 ## Celular: modo 360

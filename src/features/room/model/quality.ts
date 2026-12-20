@@ -9,8 +9,8 @@ export interface Quality {
 }
 
 export const TIERS: Record<Quality['tier'], Quality> = {
-  low: { tier: 'low', maxDpr: 1, shadows: false, shadowMap: 512, ambientFps: 20 },
-  medium: { tier: 'medium', maxDpr: 1.5, shadows: true, shadowMap: 512, ambientFps: 30 },
+  low: { tier: 'low', maxDpr: 1.25, shadows: false, shadowMap: 512, ambientFps: 20 },
+  medium: { tier: 'medium', maxDpr: 2, shadows: true, shadowMap: 1024, ambientFps: 30 },
   high: { tier: 'high', maxDpr: 2, shadows: true, shadowMap: 1024, ambientFps: 30 },
 };
 

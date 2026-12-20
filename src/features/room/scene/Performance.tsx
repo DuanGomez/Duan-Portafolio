@@ -2,6 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import { averageFps, type Quality } from '../model/quality';
 import { useJourneyStore } from '../model/journeyStore';
+import { motion } from '../model/motion';
 
 const WINDOW = 45;
 const MIN_FPS = 40;
@@ -13,6 +14,7 @@ const MIN_FPS = 40;
 export const Performance = ({ quality, onDecline }: { quality: Quality; onDecline: () => void }) => {
   const times = useRef<number[]>([]);
   const frames = useRef(0);
+  const wasMoving = useRef(false);
   const setStage = useJourneyStore((s) => s.setStage);
   const setDpr = useThree((s) => s.setDpr);
   const invalidate = useThree((s) => s.invalidate);
@@ -29,6 +31,10 @@ export const Performance = ({ quality, onDecline }: { quality: Quality; onDeclin
       invalidate();
       return;
     }
+    // solo cuadros seguidos de movimiento: el tiempo entre cuadros de ambiente no es lentitud
+    const continuous = wasMoving.current && motion.active;
+    wasMoving.current = motion.active;
+    if (!continuous) return;
     times.current.push(dt);
     if (times.current.length < WINDOW) return;
     const fps = averageFps(times.current);

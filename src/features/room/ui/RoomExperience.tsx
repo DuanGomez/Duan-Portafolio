@@ -68,7 +68,7 @@ export const RoomExperience = ({ progress, desktopOpen, paused, webgl, onSceneEr
       ) : (
         <>
           <div className={s.scrimTop} />
-          <TopBar hidden={progress > 0} />
+          <TopBar hidden={progress > 0} showEnter={false} />
           <LookHud />
         </>
       )}

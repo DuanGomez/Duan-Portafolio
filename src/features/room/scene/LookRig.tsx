@@ -4,6 +4,7 @@ import { Euler, Matrix4, Quaternion, Vector3, type PerspectiveCamera } from 'thr
 import { clamp, damp, smoothstep } from '@/shared';
 import { fitDistance } from '../model/cameraPath';
 import { useJourneyStore } from '../model/journeyStore';
+import { motion } from '../model/motion';
 import {
   anglesToFace,
   clampPitch,
@@ -202,6 +203,7 @@ export const LookRig = ({ reduced }: { reduced: boolean }) => {
     lens.k = LENS_K * (1 - t);
     setProgress(t);
 
+    motion.active = moving;
     if (moving || g) invalidate();
   });
 

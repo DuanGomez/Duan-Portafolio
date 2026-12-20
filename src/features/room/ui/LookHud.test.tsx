@@ -29,7 +29,7 @@ describe('LookHud', () => {
   it('el botón entra al monitor', async () => {
     const user = userEvent.setup();
     render(<LookHud />);
-    await user.click(screen.getByRole('button', { name: 'Entrar al monitor' }));
+    await user.click(screen.getByRole('button', { name: /Entrar al monitor/ }));
     expect(useViewStore.getState().phase).toBe('entering');
   });
 
@@ -50,7 +50,7 @@ describe('LookHud', () => {
     render(<LookHud />);
     await user.click(screen.getByRole('button', { name: 'Mirar moviendo el celular' }));
     expect(useViewStore.getState().gyro).toBe(true);
-    await user.click(screen.getByRole('button', { name: 'Giroscopio activo' }));
+    await user.click(screen.getByRole('button', { name: 'Dejar de mirar con el giroscopio' }));
     expect(useViewStore.getState().gyro).toBe(false);
   });
 });

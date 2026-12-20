@@ -25,6 +25,12 @@ export const seeded = (seed: number) => () => {
 };
 
 /**
+ * Resolución de las texturas dibujadas: el doble del tamaño lógico. De cerca (en el modo
+ * 360 la lente agranda el centro) los textos y logos se ven nítidos.
+ */
+export const TEXTURE_SCALE = 2;
+
+/**
  * Crea una textura a partir de un dibujo en canvas y la libera al desmontar.
  * Si se pasan `imageUrls`, pinta primero sin ellas y repinta cuando cargan.
  */
@@ -38,13 +44,17 @@ export const useCanvasTexture = (
   const key = imageUrls.join('|');
   const tex = useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
+    c.width = w * TEXTURE_SCALE;
+    c.height = h * TEXTURE_SCALE;
     const ctx = c.getContext('2d');
-    if (ctx) draw(ctx, w, h, new Map());
+    if (ctx) {
+      ctx.setTransform(TEXTURE_SCALE, 0, 0, TEXTURE_SCALE, 0, 0);
+      ctx.imageSmoothingQuality = 'high';
+      draw(ctx, w, h, new Map());
+    }
     const t = new CanvasTexture(c);
     t.colorSpace = SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = 8;
     setup?.(t);
     return t;
     // el dibujo es estático: solo depende del tamaño y de las imágenes
@@ -64,6 +74,7 @@ export const useCanvasTexture = (
       const canvas = tex.image as HTMLCanvasElement;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
+      ctx.setTransform(TEXTURE_SCALE, 0, 0, TEXTURE_SCALE, 0, 0);
       draw(ctx, w, h, images);
       tex.needsUpdate = true;
     });

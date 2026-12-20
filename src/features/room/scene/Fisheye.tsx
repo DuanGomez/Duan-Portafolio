@@ -11,6 +11,12 @@ import {
 } from 'three';
 import { lens } from '../model/viewStore';
 
+/**
+ * La lente agranda el centro hasta 1 + k veces: la textura intermedia se dibuja más grande
+ * para que ese centro no se vea pixeleado.
+ */
+const SUPERSAMPLE = 1.25;
+
 /** Mismo cálculo que `barrel` en lookMath.ts: lo que ves es lo que tocas. */
 const fragment = /* glsl */ `
   uniform sampler2D tDiffuse;
@@ -58,7 +64,7 @@ export const Fisheye = ({ samples }: { samples: number }) => {
   }, [target]);
 
   useEffect(() => {
-    target.setSize(Math.round(size.width * dpr), Math.round(size.height * dpr));
+    target.setSize(Math.round(size.width * dpr * SUPERSAMPLE), Math.round(size.height * dpr * SUPERSAMPLE));
   }, [target, size.width, size.height, dpr]);
 
   useEffect(

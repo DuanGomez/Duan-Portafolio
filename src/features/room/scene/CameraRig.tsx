@@ -4,6 +4,7 @@ import { Vector3, type PerspectiveCamera } from 'three';
 import { damp, readScrollProgress } from '@/shared';
 import { buildCurves, layoutFor, PATHS, sampleCamera } from '../model/cameraPath';
 import { useJourneyStore } from '../model/journeyStore';
+import { motion } from '../model/motion';
 
 /**
  * Mueve la cámara según el scroll. El loop es "a demanda": solo pide cuadros nuevos
@@ -66,6 +67,7 @@ export const CameraRig = ({ reduced }: { reduced: boolean }) => {
       eased.current === goal &&
       Math.abs(shown.current.x - pointer.current.x) < 0.001 &&
       Math.abs(shown.current.y - pointer.current.y) < 0.001;
+    motion.active = !settled;
     if (!settled) invalidate();
   });
 

@@ -39,18 +39,20 @@ export const Captions = ({ progress }: { progress: number }) => {
   );
 };
 
-export const TopBar = ({ hidden }: { hidden: boolean }) => (
+export const TopBar = ({ hidden, showEnter = true }: { hidden: boolean; showEnter?: boolean }) => (
   <div className={[s.top, hidden ? s.hidden : ''].join(' ')}>
     <b>{profile.name}</b>
-    <button
-      type="button"
-      onClick={() => {
-        useViewStore.getState().enter();
-      }}
-      tabIndex={hidden ? -1 : 0}
-    >
-      Entrar al escritorio
-    </button>
+    {showEnter && (
+      <button
+        type="button"
+        onClick={() => {
+          useViewStore.getState().enter();
+        }}
+        tabIndex={hidden ? -1 : 0}
+      >
+        Entrar al escritorio
+      </button>
+    )}
   </div>
 );
 

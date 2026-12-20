@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import { profile } from '@/content';
-import { scrollToTop, useClock, useIsMobile } from '@/shared';
+import { useClock, useIsMobile } from '@/shared';
 import { desktopApps, getApp, projectApps, type AppDefinition } from '../apps/registry';
 import { selectActive, useWindowStore, type OsWindow } from '../model/windowStore';
 import { WindowFrame } from './WindowFrame';
@@ -9,9 +9,11 @@ import s from './os.module.css';
 interface Props {
   /** 0 = oculto, 1 = escritorio visible. Lo controla el scroll del cuarto. */
   readonly visibility: number;
+  /** Volver al cuarto (scroll arriba en computador, animación en celular). */
+  readonly onExit: () => void;
 }
 
-export const DuanOS = ({ visibility }: Props) => {
+export const DuanOS = ({ visibility, onExit }: Props) => {
   const windows = useWindowStore((st) => st.windows);
   const open = useWindowStore((st) => st.open);
   const clock = useClock();
@@ -55,7 +57,7 @@ export const DuanOS = ({ visibility }: Props) => {
     >
       <div className={s.menubar}>
         <b>DuanOS</b>
-        <button type="button" onClick={scrollToTop}>
+        <button type="button" onClick={onExit}>
           ← Volver al cuarto
         </button>
         <span className={s.clock}>

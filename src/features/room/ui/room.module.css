@@ -8,6 +8,14 @@
   pointer-events: none;
   background: linear-gradient(15deg, rgb(20 17 39 / 85%) 0%, rgb(20 17 39 / 40%) 30%, transparent 55%);
 }
+.scrimTop {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 120px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(20 17 39 / 70%), transparent);
+}
 .bar {
   position: fixed;
   left: 0;

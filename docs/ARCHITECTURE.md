@@ -41,7 +41,11 @@ shared, content → nada de features
 - **Pausa total** con el escritorio a pantalla completa (`frameloop="never"`).
 - **Calidad por equipo** (`model/quality.ts`): núcleos, memoria y ahorro de datos eligen _low / medium / high_ (resolución, sombras, antialias); si faltan cuadros baja sola.
 
-## Celular
+## Celular: modo 360
+
+En pantallas táctiles no hay recorrido por scroll: estás parado dentro del cuarto y miras
+alrededor como en un video 360 (arrastre con inercia, pellizco, giroscopio opcional) con una
+lente ojo de pez. Tocar un objeto gira la cámara hacia él y muestra su tarjeta. Ver `docs/adr/0004`.
 
 - `layoutFor` elige un recorrido de cámara vertical cuando la pantalla es angosta.
 - En ≤ 700 px las ventanas son hojas a pantalla completa y los íconos una cuadrícula de 4.

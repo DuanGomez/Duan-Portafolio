@@ -1,45 +1,13 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group, Mesh } from 'three';
-import { projects, type Project } from '@/content';
-import { projectAppId, useWindowStore } from '@/features/os';
-import { scrollToEnd } from '@/shared';
+import { projects } from '@/content';
 import { useRoomStore } from '../model/roomStore';
 import { Block, Interactive } from './primitives';
-import { drawDcodea, drawNight, drawPoster, useCanvasTexture } from './textures';
+import { Poster } from './Poster';
+import { drawDcodea, drawNight, useCanvasTexture } from './textures';
 
 const BOOKS = ['#e8467a', '#ffb45e', '#5b3fa8', '#2ec4b6', '#f4efe6', '#3a86ff', '#ff5c3a'];
-
-/** Abre la ventana del proyecto cuando la cámara ya llegó al escritorio. */
-const openProject = (p: Project) => {
-  scrollToEnd();
-  window.setTimeout(() => {
-    useWindowStore.getState().open(projectAppId(p.id as Parameters<typeof projectAppId>[0]));
-  }, 900);
-};
-
-const Poster = ({ project, position }: { project: Project; position: [number, number, number] }) => {
-  const tex = useCanvasTexture(drawPoster(project), 300, 420, { imageUrls: [project.logo] });
-  return (
-    <Interactive
-      tip={`${project.name} · abrir`}
-      onActivate={() => {
-        openProject(project);
-      }}
-    >
-      <mesh position={position}>
-        <planeGeometry args={[0.75, 1.05]} />
-        <meshStandardMaterial map={tex} roughness={0.6} />
-      </mesh>
-      <Block
-        size={[0.8, 1.1, 0.02]}
-        position={[position[0], position[1], position[2] - 0.015]}
-        color="#1b1830"
-        shadow={false}
-      />
-    </Interactive>
-  );
-};
 
 /** Planta, repisa con libros y cubo Dcodea, pósters de proyectos y ventana a la ciudad. */
 export const Decor = ({ animate }: { animate: boolean }) => {
@@ -122,9 +90,9 @@ export const Decor = ({ animate }: { animate: boolean }) => {
       </Interactive>
 
       {/* pósters: los tres proyectos más fuertes */}
-      <Poster project={projects[0]} position={[-2.7, 2.65, -4.99]} />
-      <Poster project={projects[1]} position={[-1.6, 2.9, -4.99]} />
-      <Poster project={projects[3]} position={[2.0, 2.6, -4.99]} />
+      <Poster project={projects[0]} position={[-2.7, 2.65, -4.995]} />
+      <Poster project={projects[1]} position={[-1.6, 2.9, -4.995]} />
+      <Poster project={projects[3]} position={[2.0, 2.6, -4.995]} />
 
       {/* ventana */}
       <Interactive

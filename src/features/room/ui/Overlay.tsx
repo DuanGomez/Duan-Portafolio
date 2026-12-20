@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { profile } from '@/content';
-import { scrollToEnd, useCoarsePointer } from '@/shared';
+import { useCoarsePointer } from '@/shared';
 import { activeCaption, type Caption } from '../model/captions';
 import { useRoomStore } from '../model/roomStore';
+import { useViewStore } from '../model/viewStore';
 import s from './room.module.css';
 
 const FLASH_MS = 3500;
@@ -41,7 +42,13 @@ export const Captions = ({ progress }: { progress: number }) => {
 export const TopBar = ({ hidden }: { hidden: boolean }) => (
   <div className={[s.top, hidden ? s.hidden : ''].join(' ')}>
     <b>{profile.name}</b>
-    <button type="button" onClick={scrollToEnd} tabIndex={hidden ? -1 : 0}>
+    <button
+      type="button"
+      onClick={() => {
+        useViewStore.getState().enter();
+      }}
+      tabIndex={hidden ? -1 : 0}
+    >
       Entrar al escritorio
     </button>
   </div>

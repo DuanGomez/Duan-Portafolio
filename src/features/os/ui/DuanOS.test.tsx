@@ -3,13 +3,15 @@ import userEvent from '@testing-library/user-event';
 import { useWindowStore } from '../model/windowStore';
 import { DuanOS } from './DuanOS';
 
+const exit = vi.fn();
+
 describe('DuanOS', () => {
   beforeEach(() => {
     useWindowStore.getState().closeAll();
   });
 
   it('muestra los 12 proyectos con su logo real', () => {
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     const icons = within(screen.getByRole('list', { name: 'Archivos y proyectos' }));
     expect(icons.getByRole('button', { name: 'Brackit' }).querySelector('img')).toBeInTheDocument();
     expect(icons.getAllByRole('button')).toHaveLength(17);
@@ -17,7 +19,7 @@ describe('DuanOS', () => {
 
   it('abre la bienvenida al entrar y cierra ventanas con su botón', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     expect(screen.getByRole('dialog', { name: 'Bienvenida' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Cerrar bienvenida.txt' }));
     expect(screen.queryByRole('dialog', { name: 'Bienvenida' })).not.toBeInTheDocument();
@@ -25,7 +27,7 @@ describe('DuanOS', () => {
 
   it('un ícono abre la ventana del proyecto con demo y código', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     await user.click(
       within(screen.getByRole('list', { name: 'Archivos y proyectos' })).getByRole('button', { name: 'WMS' }),
     );
@@ -35,14 +37,14 @@ describe('DuanOS', () => {
 
   it('Escape cierra la ventana activa', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('la terminal ejecuta comandos y abre proyectos', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     await user.click(
       within(screen.getByRole('navigation', { name: 'Dock' })).getByRole('button', { name: 'terminal' }),
     );
@@ -61,7 +63,7 @@ describe('DuanOS', () => {
 
   it('contacto permite copiar el correo', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     await user.click(
       within(screen.getByRole('list', { name: 'Archivos y proyectos' })).getByRole('button', { name: 'Contacto' }),
     );
@@ -71,15 +73,22 @@ describe('DuanOS', () => {
 
   it('abre sobre mí y experiencia', async () => {
     const user = userEvent.setup();
-    render(<DuanOS visibility={1} />);
+    render(<DuanOS visibility={1} onExit={exit} />);
     await user.click(screen.getByRole('button', { name: 'sobre-mi.md' }));
     await user.click(screen.getByRole('button', { name: 'experiencia.md' }));
     expect(screen.getByRole('dialog', { name: 'Experiencia y estudios' })).toHaveTextContent('WeSportech');
     expect(screen.getByRole('dialog', { name: 'Sobre mí' })).toHaveTextContent('Dcodea');
   });
 
+  it('volver al cuarto llama a onExit', async () => {
+    const user = userEvent.setup();
+    render(<DuanOS visibility={1} onExit={exit} />);
+    await user.click(screen.getByRole('button', { name: '← Volver al cuarto' }));
+    expect(exit).toHaveBeenCalled();
+  });
+
   it('oculto, el escritorio no es interactivo', () => {
-    render(<DuanOS visibility={0} />);
+    render(<DuanOS visibility={0} onExit={exit} />);
     expect(screen.getByLabelText('Escritorio DuanOS', { selector: 'section' })).toHaveAttribute('aria-hidden', 'true');
   });
 });

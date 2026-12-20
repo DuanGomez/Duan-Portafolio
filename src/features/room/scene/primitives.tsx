@@ -2,6 +2,7 @@ import type { ThreeEvent } from '@react-three/fiber';
 import type { ReactNode } from 'react';
 import type { Texture } from 'three';
 import { useRoomStore } from '../model/roomStore';
+import { useViewStore } from '../model/viewStore';
 
 type V3 = [number, number, number];
 
@@ -45,6 +46,10 @@ export const Interactive = ({ tip, onActivate, children }: InteractiveProps) => 
       }}
       onClick={(e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
+        // en el modo 360 arrastrar para mirar no cuenta como tocar
+        if (e.delta > 10) return;
+        const view = useViewStore.getState();
+        if (view.mode === 'look') view.lookAt([e.point.x, e.point.y, e.point.z]);
         onActivate();
       }}
     >

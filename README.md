@@ -24,6 +24,7 @@ npm run dev
 - **Cámara por scroll** con dos recorridos: uno horizontal y otro para celular.
 - **DuanOS**: ventanas arrastrables (hojas a pantalla completa en celular), íconos con los logos reales de cada proyecto, dock y una terminal (`ayuda`, `proyectos`, `abrir brackit`, `contacto`…).
 - **Optimizado**: pantalla de carga con progreso, render solo cuando algo se mueve, calidad según el equipo y 3D en pausa dentro del escritorio.
+- **Modo 360 en celular**: estás dentro del cuarto, arrastras o mueves el celular para mirar alrededor, con lente ojo de pez; tocas la cama, el clóset, la puerta o los pósters.
 - **Celular primero**: zonas seguras del notch, objetivos de 44 px y calidad gráfica que se ajusta sola.
 - **Sin WebGL** también funciona: queda el escritorio con todo el contenido.
 

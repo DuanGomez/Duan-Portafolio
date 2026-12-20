@@ -1,7 +1,7 @@
 import { DoubleSide } from 'three';
 import { projects } from '@/content';
-import { scrollToEnd } from '@/shared';
 import { useRoomStore } from '../model/roomStore';
+import { useViewStore } from '../model/viewStore';
 import { LAMP_POSITION, SCREEN } from '../model/sceneLayout';
 import { Block, Interactive } from './primitives';
 import { drawKeyboard, drawScreen, useCanvasTexture } from './textures';
@@ -41,7 +41,12 @@ export const Workstation = () => {
       ))}
 
       {/* monitor */}
-      <Interactive tip="Entrar al monitor" onActivate={scrollToEnd}>
+      <Interactive
+        tip="Entrar al monitor"
+        onActivate={() => {
+          useViewStore.getState().enter();
+        }}
+      >
         <Block size={[0.12, 0.3, 0.1]} position={[0.5, 0.95, -4.6]} color={metal} />
         <Block size={[0.5, 0.03, 0.3]} position={[0.5, 0.8, -4.6]} color={metal} />
         <Block size={[1.36, 0.8, 0.06]} position={[0.5, 1.4, -4.55]} color="#14121f" roughness={0.3} metalness={0.4} />
@@ -97,10 +102,10 @@ export const Workstation = () => {
       </Interactive>
 
       {/* silla */}
-      <Block size={[0.6, 0.08, 0.6]} position={[0.35, 0.5, -3.25]} color="#e8467a" roughness={0.9} />
-      <Block size={[0.6, 0.7, 0.08]} position={[0.35, 0.9, -2.95]} color="#e8467a" roughness={0.9} />
-      <Block size={[0.05, 0.45, 0.05]} position={[0.35, 0.25, -3.25]} color="#1b1830" roughness={0.5} />
-      <mesh position={[0.35, 0.04, -3.25]}>
+      <Block size={[0.6, 0.08, 0.6]} position={[-0.25, 0.5, -3.15]} color="#e8467a" roughness={0.9} />
+      <Block size={[0.6, 0.7, 0.08]} position={[-0.25, 0.9, -2.85]} color="#e8467a" roughness={0.9} />
+      <Block size={[0.05, 0.45, 0.05]} position={[-0.25, 0.25, -3.15]} color="#1b1830" roughness={0.5} />
+      <mesh position={[-0.25, 0.04, -3.15]}>
         <cylinderGeometry args={[0.3, 0.3, 0.03, 5]} />
         <meshStandardMaterial color="#1b1830" roughness={0.5} />
       </mesh>

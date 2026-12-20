@@ -1,6 +1,8 @@
-import { Component, lazy, Suspense, type ReactNode } from 'react';
-import { useIsMobile, useReducedMotion } from '@/shared';
+import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { useIsMobile, useReducedMotion, useTouchDevice } from '@/shared';
+import { useViewStore } from '../model/viewStore';
 import { Loader } from './Loader';
+import { LookHud } from './LookHud';
 import { Captions, TopBar, Tooltip } from './Overlay';
 import s from './room.module.css';
 
@@ -34,25 +36,42 @@ interface Props {
 export const RoomExperience = ({ progress, desktopOpen, paused, webgl, onSceneError }: Props) => {
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
+  const touch = useTouchDevice();
+  // en celular y tableta: cuarto en 360. Sin 3D se queda el recorrido por scroll.
+  const mode = touch && webgl ? 'look' : 'tour';
+  const setMode = useViewStore((st) => st.setMode);
+  useEffect(() => {
+    setMode(mode);
+  }, [mode, setMode]);
 
   return (
     <>
       {webgl ? (
         <SceneBoundary onError={onSceneError}>
           <Suspense fallback={null}>
-            <RoomScene reduced={reduced} mobile={mobile} paused={paused} />
+            <RoomScene reduced={reduced} mobile={mobile || touch} mode={mode} paused={paused} />
           </Suspense>
         </SceneBoundary>
       ) : (
         <div className={s.fallback} />
       )}
       <Loader skip={!webgl} />
-      <div className={s.scrim} />
-      <div className={s.bar} style={{ transform: `scaleX(${progress})` }} />
-      <TopBar hidden={desktopOpen} />
-      <Captions progress={progress} />
-      <Tooltip />
-      <div className={s.track} aria-hidden="true" />
+      {mode === 'tour' ? (
+        <>
+          <div className={s.scrim} />
+          <div className={s.bar} style={{ transform: `scaleX(${progress})` }} />
+          <TopBar hidden={desktopOpen} />
+          <Captions progress={progress} />
+          <Tooltip />
+          <div className={s.track} aria-hidden="true" />
+        </>
+      ) : (
+        <>
+          <div className={s.scrimTop} />
+          <TopBar hidden={progress > 0} />
+          <LookHud />
+        </>
+      )}
     </>
   );
 };

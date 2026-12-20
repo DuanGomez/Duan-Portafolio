@@ -1,0 +1,75 @@
+name: Deploy
+
+# Publica cuando main pasa CI:
+#  - Cloudflare Pages (duangomez.pages.dev) si el repo tiene los secretos
+#    CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID. Si no, se publica a mano con
+#    «npx wrangler pages deploy dist --project-name duangomez».
+#  - GitHub Pages (la dirección vieja) solo redirige al dominio nuevo.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  deployments: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publicar en Cloudflare Pages
+        if: env.CF_TOKEN != ''
+        run: npx -y wrangler@4 pages deploy dist --project-name duangomez --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Página de redirección para la dirección vieja
+        run: |
+          mkdir -p redirect
+          cat > redirect/index.html <<'HTML'
+          <!doctype html>
+          <html lang="es"><head><meta charset="utf-8">
+          <title>Duan Gómez — portafolio</title>
+          <meta http-equiv="refresh" content="0; url=https://duangomez.pages.dev/">
+          <link rel="canonical" href="https://duangomez.pages.dev/">
+          <script>location.replace('https://duangomez.pages.dev/' + location.hash)</script>
+          </head><body style="font-family:sans-serif;background:#141127;color:#f4efe6;display:grid;place-items:center;height:100vh;margin:0">
+          <p>Mi portafolio se mudó a <a style="color:#ffb45e" href="https://duangomez.pages.dev/">duangomez.pages.dev</a></p>
+          </body></html>
+          HTML
+          cp redirect/index.html redirect/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: redirect
+
+  github-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

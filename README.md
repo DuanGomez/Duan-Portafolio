@@ -1,21 +1,38 @@
-# Duan Gómez — Portafolio
+# Duan-Portafolio
 
-Portafolio personal de **Duan Esteban Gómez Rojas**, desarrollador de software en Medellín y
-fundador de [Dcodea](https://www.instagram.com/dcod.ea/).
+Mi portafolio: entras a mi cuarto en 3D, bajas, la cámara se mete al monitor y terminas dentro de **DuanOS**, un escritorio con mis 12 proyectos, mi experiencia y una terminal que responde.
 
-Hecho con **React 19 + TypeScript + Vite**, sin librerías de UI: diseño inspirado en Apple,
-animaciones con CSS e `IntersectionObserver`, y totalmente responsive.
+**En vivo:** https://duangomez.pages.dev
 
-## Ejecutar en local
+## Stack
+
+React 18 · TypeScript estricto · React Three Fiber · zustand · Vite · Vitest + Testing Library · ESLint (typescript-eslint strict, jsx-a11y) · Prettier · Husky + commitlint · GitHub Actions · Cloudflare Pages
+
+## Correrlo
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # genera dist/
+nvm use
+npm ci
+npm run dev
 ```
 
-## Contenido
+`npm run check` corre lo mismo que CI.
 
-Todo el texto (perfil, proyectos, experiencia, habilidades) está en `src/data.ts`.
-Las capturas de los proyectos están en `public/projects/` y la foto en `public/duan.jpg`.
-# Portafolio
+## Qué hay adentro
+
+- **Cuarto 3D** hecho a mano con primitivas: escritorio, monitor que muestra DuanOS en miniatura, lámpara que se prende y apaga, planta que gira, repisa con el cubo de Dcodea, pósters de mis proyectos y una ventana a Medellín de noche.
+- **Cámara por scroll** con dos recorridos: uno horizontal y otro para celular.
+- **DuanOS**: ventanas arrastrables (hojas a pantalla completa en celular), íconos con los logos reales de cada proyecto, dock y una terminal (`ayuda`, `proyectos`, `abrir brackit`, `contacto`…).
+- **Optimizado**: pantalla de carga con progreso, render solo cuando algo se mueve, calidad según el equipo y 3D en pausa dentro del escritorio.
+- **Celular primero**: zonas seguras del notch, objetivos de 44 px y calidad gráfica que se ajusta sola.
+- **Sin WebGL** también funciona: queda el escritorio con todo el contenido.
+
+## Documentación
+
+- [Arquitectura](docs/ARCHITECTURE.md) y [decisiones (ADR)](docs/adr)
+- [Cómo contribuir](CONTRIBUTING.md)
+- [Seguridad](SECURITY.md)
+
+## Licencia
+
+Código bajo [MIT](LICENSE). Los logos y nombres de los proyectos son de Duan Gómez / Dcodea.

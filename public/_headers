@@ -1,0 +1,13 @@
+# Cabeceras de seguridad para Cloudflare Pages (ver SECURITY.md)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+# Sin "immutable" a propósito: durante un deploy Cloudflare puede responder un archivo
+# antes de tenerlo, y esa respuesta quedaría guardada un año en el navegador.
+# Pages ya usa ETag, así que las visitas repetidas solo hacen una validación (304).

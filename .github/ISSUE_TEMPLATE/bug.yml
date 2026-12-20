@@ -1,0 +1,19 @@
+name: Error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+  - type: input
+    id: device
+    attributes:
+      label: Dispositivo y navegador
+      placeholder: iPhone 13 · Safari 18

@@ -14,7 +14,7 @@ const depth = ROOM.front - ROOM.back;
 
 /**
  * Lo que solo existe en el modo 360: las paredes que faltan, el techo y el lado del
- * cuarto que no se ve desde la maqueta (cama, mesa de noche, clóset, puerta, más pósters).
+ * cuarto que no se ve desde la maqueta (cama, mesa de noche, clóset, puerta y más pósters).
  */
 export const ClosedRoom = () => {
   const { showFlash } = useRoomStore.getState();
@@ -108,19 +108,6 @@ export const ClosedRoom = () => {
           <meshStandardMaterial color="#ffb45e" metalness={0.6} roughness={0.3} />
         </mesh>
       </Interactive>
-
-      {/* guitarra apoyada en la pared */}
-      <group position={[-0.6, 0, ROOM.front - 0.35]} rotation={[0.18, 0.3, 0]}>
-        <mesh position={[0, 0.36, 0]}>
-          <cylinderGeometry args={[0.24, 0.24, 0.1, 28]} />
-          <meshStandardMaterial color="#e8467a" roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 0.66, 0]}>
-          <cylinderGeometry args={[0.18, 0.18, 0.1, 28]} />
-          <meshStandardMaterial color="#e8467a" roughness={0.5} />
-        </mesh>
-        <Block size={[0.06, 0.75, 0.04]} position={[0, 1.15, 0.03]} color="#1b1830" />
-      </group>
     </group>
   );
 };

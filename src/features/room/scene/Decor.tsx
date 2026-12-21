@@ -4,12 +4,13 @@ import type { Group, Mesh } from 'three';
 import { projects } from '@/content';
 import { useRoomStore } from '../model/roomStore';
 import { Block, Interactive } from './primitives';
+import { Bonsai } from './Bonsai';
 import { Poster } from './Poster';
 import { drawDcodea, drawNight, useCanvasTexture } from './textures';
 
 const BOOKS = ['#e8467a', '#ffb45e', '#5b3fa8', '#2ec4b6', '#f4efe6', '#3a86ff', '#ff5c3a'];
 
-/** Planta, repisa con libros y cubo Dcodea, pósters de proyectos y ventana a la ciudad. */
+/** Bonsái, repisa con libros y cubo Dcodea, pósters de proyectos y ventana a la ciudad. */
 export const Decor = ({ animate }: { animate: boolean }) => {
   const night = useCanvasTexture(drawNight, 640, 420);
   const dTex = useCanvasTexture(drawDcodea, 256, 256);
@@ -37,28 +38,9 @@ export const Decor = ({ animate }: { animate: boolean }) => {
   const frame = '#e9e0f5';
   return (
     <group>
-      {/* planta */}
-      <Interactive tip="La planta" onActivate={spinPlant}>
-        <mesh position={[-3.6, 0.19, -4.2]} castShadow>
-          <cylinderGeometry args={[0.22, 0.17, 0.38, 24]} />
-          <meshStandardMaterial color="#f4efe6" roughness={0.6} />
-        </mesh>
-        <group ref={plant} position={[-3.6, 0.38, -4.2]}>
-          {Array.from({ length: 9 }, (_, i) => {
-            const a = (i / 9) * Math.PI * 2;
-            return (
-              <mesh
-                key={i}
-                position={[Math.cos(a) * 0.08, 0.4, Math.sin(a) * 0.08]}
-                rotation={[Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5]}
-                castShadow
-              >
-                <coneGeometry args={[0.09, 0.8 + (i % 3) * 0.2, 5]} />
-                <meshStandardMaterial color="#3f9a5a" roughness={0.7} flatShading />
-              </mesh>
-            );
-          })}
-        </group>
+      {/* bonsái */}
+      <Interactive tip="El bonsái" onActivate={spinPlant}>
+        <Bonsai ref={plant} position={[-3.6, 0, -4.2]} />
       </Interactive>
 
       {/* repisa */}

@@ -12,7 +12,7 @@ describe('roomStore', () => {
     useRoomStore.getState().clearFlash();
     expect(useRoomStore.getState().flash).toBeNull();
   });
-  it('guarda el tooltip y hace girar la planta', () => {
+  it('guarda el tooltip y hace girar el bonsái', () => {
     useRoomStore.getState().setTip('Lámpara');
     useRoomStore.getState().spinPlant();
     expect(useRoomStore.getState()).toMatchObject({ tip: 'Lámpara', plantSpin: 1 });

@@ -13,6 +13,7 @@ import { Lighting } from './Lighting';
 import { LookRig } from './LookRig';
 import { AmbientTicker, Performance } from './Performance';
 import { Shell } from './Shell';
+import { Corners } from './Corners';
 import { Workstation } from './Workstation';
 
 interface Props {
@@ -97,6 +98,7 @@ export const RoomScene = memo(({ reduced, mobile, mode, paused }: Props) => {
       )}
       <Lighting quality={quality} />
       <Shell />
+      <Corners />
       <Workstation />
       <Decor animate={!reduced} />
     </Canvas>

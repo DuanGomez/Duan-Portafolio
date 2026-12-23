@@ -24,6 +24,57 @@ export const projects = [
     codeUrl: 'https://github.com/DuanGomez/Brackit',
   },
   {
+    id: 'trato',
+    name: 'Trato',
+    logo: logos.trato,
+    kind: 'CRM para equipos comerciales',
+    color: '#4f46e5',
+    description:
+      'Un CRM para equipos pequeños que venden por WhatsApp: qué hacer hoy, qué negocio se está enfriando y si se llega a la meta del mes.',
+    highlights: [
+      'Embudo por etapas con arrastrar y soltar y pronóstico ponderado',
+      'Ficha del negocio con historial y próximo paso agendado',
+      'Reportes de conversión, ganado por mes y desempeño del equipo',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'Vitest'],
+    demoUrl: 'https://trato-crm.pages.dev/',
+    codeUrl: 'https://github.com/DuanGomez/Trato',
+  },
+  {
+    id: 'pulso',
+    name: 'Pulso',
+    logo: logos.pulso,
+    kind: 'Medellín en vivo en un mapa 3D',
+    color: '#ffb547',
+    description:
+      'El Valle de Aburrá en 3D: el Metro moviéndose según sus horarios reales, la calidad del aire del SIATA y el clima del momento.',
+    highlights: [
+      'Trenes y Metrocables simulados con horarios y frecuencias reales',
+      'PM2.5 de las estaciones del SIATA clasificado con el ICA',
+      'Línea de tiempo para repetir el día a 60× o 300×',
+    ],
+    tech: ['React', 'TypeScript', 'MapLibre GL', 'Vite'],
+    demoUrl: 'https://pulso-medellin.pages.dev/',
+    codeUrl: 'https://github.com/DuanGomez/Pulso',
+  },
+  {
+    id: 'cuenta',
+    name: 'Cuenta',
+    logo: logos.cuenta,
+    kind: 'Facturación simple para Colombia',
+    color: '#0071e3',
+    description:
+      'Facturar sin enredos: eliges el cliente, agregas lo que vendiste y envías. Calcula el IVA, genera el CUFE y avisa quién te debe.',
+    highlights: [
+      'Factura en 3 pasos con vista previa en vivo',
+      'CUFE con SHA-384 y NIT con dígito de verificación de la DIAN',
+      'Cobros por WhatsApp, recordatorios y reportes de cartera',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'Vitest'],
+    demoUrl: 'https://cuenta-facturas.pages.dev/',
+    codeUrl: 'https://github.com/DuanGomez/Cuenta',
+  },
+  {
     id: 'wms',
     name: 'WMS',
     logo: logos.wms,
@@ -37,7 +88,7 @@ export const projects = [
       'API de Azure Functions que corre completa en el navegador',
     ],
     tech: ['Angular', 'Azure Functions', 'Node.js', 'SQLite', 'Leaflet'],
-    demoUrl: 'https://duangomez.github.io/WMS/',
+    demoUrl: 'https://wms-demo.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/WMS',
   },
   {
@@ -88,7 +139,7 @@ export const projects = [
       'Mapa vectorial MapLibre con estilo propio',
     ],
     tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'MapLibre'],
-    demoUrl: 'https://duangomez.github.io/Beside/demo/',
+    demoUrl: 'https://beside-mapa.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Beside',
   },
   {
@@ -105,7 +156,7 @@ export const projects = [
       'Configurado para restaurante, tienda y barbería',
     ],
     tech: ['Angular', 'TypeScript', 'Signals', 'SVG'],
-    demoUrl: 'https://duangomez.github.io/Waia/',
+    demoUrl: 'https://waia-asistente.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Waia',
   },
   {
@@ -122,7 +173,7 @@ export const projects = [
       'Conclusiones automáticas en lenguaje sencillo',
     ],
     tech: ['Angular', 'Three.js', 'TypeScript', 'Vitest'],
-    demoUrl: 'https://duangomez.github.io/Laboratorio-de-Masas/',
+    demoUrl: 'https://laboratorio-masas.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Laboratorio-de-Masas',
   },
   {
@@ -138,7 +189,7 @@ export const projects = [
       'Roles con JWT y servicio del 0, 5 o 10 %',
     ],
     tech: ['Angular', 'Spring Boot', 'PostgreSQL', 'JWT'],
-    demoUrl: 'https://duangomez.github.io/SmartKitchen/',
+    demoUrl: 'https://smartkitchen-pos.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/SmartKitchen',
   },
   {
@@ -150,7 +201,7 @@ export const projects = [
     description: 'Clientes, planes, membresías, pagos, caja, asistencia, rutinas y reportes de un gimnasio.',
     highlights: ['Check-in por código o documento', 'Caja con cierre y diferencia', 'Reportes financieros a Excel'],
     tech: ['Angular', 'NestJS', 'TypeORM', 'SQLite'],
-    demoUrl: 'https://duangomez.github.io/Trainix/',
+    demoUrl: 'https://trainix-gym.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Trainix',
   },
   {
@@ -166,7 +217,7 @@ export const projects = [
       'Logo, color y tipografía configurables',
     ],
     tech: ['Angular', 'TypeScript', 'Node.js', 'Express'],
-    demoUrl: 'https://duangomez.github.io/SaaS-Ventas/',
+    demoUrl: 'https://saas-ventas.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/SaaS-Ventas',
   },
   {
@@ -182,7 +233,7 @@ export const projects = [
       'Proyecto en equipo con Scrum',
     ],
     tech: ['Angular', 'Spring Boot', 'SCSS'],
-    demoUrl: 'https://duangomez.github.io/Doose/',
+    demoUrl: 'https://doose-app.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Doose',
   },
   {
@@ -194,7 +245,7 @@ export const projects = [
     description: 'Colecciones, fichas de producto y compra directa por WhatsApp para una joyería de Medellín.',
     highlights: ['Catálogo con galería por pieza', 'Animaciones suaves y responsive', 'Sin dependencias'],
     tech: ['HTML', 'CSS', 'JavaScript'],
-    demoUrl: 'https://duangomez.github.io/Damasa-Joyeria/',
+    demoUrl: 'https://damasa-joyeria.pages.dev/',
     codeUrl: 'https://github.com/DuanGomez/Damasa-Joyeria',
   },
 ] as const satisfies readonly Project[];
@@ -214,7 +265,7 @@ export const profile: Profile = {
   whatsappUrl: 'https://wa.me/573232922041',
   githubUrl: 'https://github.com/DuanGomez',
   stats: [
-    { value: '12+', label: 'proyectos publicados' },
+    { value: '15+', label: 'proyectos publicados' },
     { value: '7', label: 'meses en WeSportech' },
     { value: '4.º', label: 'semestre de Ingeniería' },
   ],

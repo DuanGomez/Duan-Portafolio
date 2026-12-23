@@ -157,7 +157,7 @@ export const drawScreen =
     x.fillText('Desarrollador full-stack · Medellín', 384, 220);
     x.fillStyle = '#e8467a';
     x.font = '700 40px sans-serif';
-    x.fillText('12+   7   4.º', 384, 300);
+    x.fillText('15+   7   4.º', 384, 300);
     x.fillStyle = '#ffffff59';
     x.fillRect(w / 2 - 230, h - 70, 460, 58);
   };

@@ -11,7 +11,7 @@ describe('openProject', () => {
     openProject(projects[1]);
     expect(useViewStore.getState().phase).toBe('entering');
     vi.advanceTimersByTime(OPEN_DELAY_MS);
-    expect(useWindowStore.getState().windows.map((w) => w.appId)).toContain('project:wms');
+    expect(useWindowStore.getState().windows.map((w) => w.appId)).toContain(`project:${projects[1].id}`);
     vi.useRealTimers();
   });
 });

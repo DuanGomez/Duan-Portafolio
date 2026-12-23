@@ -10,11 +10,11 @@ describe('DuanOS', () => {
     useWindowStore.getState().closeAll();
   });
 
-  it('muestra los 12 proyectos con su logo real', () => {
+  it('muestra los 15 proyectos con su logo real', () => {
     render(<DuanOS visibility={1} onExit={exit} />);
     const icons = within(screen.getByRole('list', { name: 'Archivos y proyectos' }));
     expect(icons.getByRole('button', { name: 'Brackit' }).querySelector('img')).toBeInTheDocument();
-    expect(icons.getAllByRole('button')).toHaveLength(17);
+    expect(icons.getAllByRole('button')).toHaveLength(20);
   });
 
   it('abre la bienvenida al entrar y cierra ventanas con su botón', async () => {
